@@ -60,7 +60,31 @@ All five are available at IBKR Pro (retail). No ISDA or institutional KYC requir
 Data-limited: SPAN initial margin for ZQ/SR3 could not be pulled directly from CME (IP-blocked). Numbers cited are broker consensus from AMP/Optimus/Cannon.
 
 
-## Step 3 — [pending] Event calendar density
+## Step 3 — Event calendar density
+
+Data: `data/polymarket/{catalyst_events,catalyst_density}.parquet`. Regex-classified 234 resolved macro events + 154 resolved policy events over the last ~2 years, bucketed into catalyst types.
+
+### Last 12 months, events with a Polymarket binary
+
+| Family | Catalyst | Events | Median event vol | Liquid enough? |
+|---|---|---:|---:|---|
+| **A_macro** | FOMC | 16 | $1.47M | **Yes, primary.** |
+| A_macro | Powell speech/press | 6 | $705k | Yes, secondary. |
+| A_macro | NFP/Jobs report | 17 | $44k | **No — markets exist but untradeable depth.** |
+| A_macro | CPI | 1 | $40k | **No.** |
+| **B_policy** | Tariffs | 40 | $350k | Yes, recurring. |
+| **B_policy** | Mideast (Iran/Israel) | 34 | $468k | Yes, but highly correlated with oil rather than equity. |
+| B_policy | Russia/Ukraine | 4 | $73k | Thin. |
+| B_policy | SCOTUS / Congress votes | ≤1 | $26k | **No.** |
+
+### Key takeaway
+CPI/NFP binaries **exist** on Polymarket but don't attract volume. A macro strategy collapses to **FOMC + Powell events (~14–22/yr)**, not the full CPI/NFP/FOMC trifecta originally envisioned. This shrinks the shots-per-year budget but is still well above the 10/yr minimum.
+
+B_policy has more events/yr, but ~90% of its volume concentrates in tariffs + Mideast. These tend to move oil and risk assets respectively; the MES correlation assumption for Mideast events needs verification in step 5.
+
+Both families pass step 3.
+
+
 ## Step 4 — [pending] Naive backtest on A and B
 ## Step 5 — [pending] Basis correlation
 ## Step 6 — [pending] Final ranked recommendation
