@@ -36,7 +36,30 @@ per-market rows. Live books on top-10 active by 24h volume.
 
 ---
 
-## Step 2 — [pending] Primary instrument access + sizing
+## Step 2 — Primary instrument access + sizing
+
+Data: `data/cme_specs/{specs,sizing}.parquet`. CME scraping blocked — specs cited from Barchart, Ironbeam, QuantVPS, CME education PDFs; initial-margin fields partly data-limited.
+
+### Sizing at $100K AUM, 20% max risk per trade
+
+| Symbol | Notional | Tick $ | $/bp (rates) | Init margin | Max contracts @ 10bp / 1% adverse | Margin @ that size | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **ZQ** | $417k duration | $10.42 | $41.67 | ~$700 | **47 @ 10bp** | $33.6k (34% AUM) | **Primary macro.** Light margin, clean FOMC payoff. |
+| SR3 | $24M index | $6.25 | $25.00 | ~$1,000 | 80 @ 10bp | $80k (80% AUM) | Secondary. Cap at 30 contracts. |
+| ZN | $100k | $15.63 | $70.00 | ~$4,200 | 28 @ 10bp | $120k (>AUM) | Too big; only 5–10 contracts usable. |
+| MES | $33k | $1.25 | n/a | ~$2,700 | 60 @ 1% | $164k (>AUM) | **Primary policy** but only 10–15 contracts fit (2% adverse). |
+| MNQ | $46k | $0.50 | n/a | ~$1,825 | 43 @ 1% | $79k (79% AUM) | Secondary policy. |
+
+All five are available at IBKR Pro (retail). No ISDA or institutional KYC required.
+
+### Sizing verdict
+- **Macro**: build around ZQ. Adequate margin headroom, one clear event mechanism (FOMC).
+- **Policy**: build around MES at 10–15 contracts per trade. Smaller absolute P&L per event than macro.
+- **ZN stays out** until AUM grows. Good hedge concept, too much notional for $100k.
+
+Data-limited: SPAN initial margin for ZQ/SR3 could not be pulled directly from CME (IP-blocked). Numbers cited are broker consensus from AMP/Optimus/Cannon.
+
+
 ## Step 3 — [pending] Event calendar density
 ## Step 4 — [pending] Naive backtest on A and B
 ## Step 5 — [pending] Basis correlation
