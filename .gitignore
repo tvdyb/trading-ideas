@@ -6,4 +6,5 @@ __pycache__/
 .env
 .jupyter/
 data/*/*.parquet.tmp
+data/polymarket/_cache/
 uv.lock
